@@ -1,0 +1,9 @@
+{
+  "name": "@lib-common",
+  "version": "1.0.0",
+  "description": "Shared Angular components library",
+  "peerDependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0"
+  }
+}

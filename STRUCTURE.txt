@@ -1,0 +1,273 @@
+lib-styles/ (Angular 20 POC with Shared Styling)
+│
+├── 📚 DOCUMENTATION (Start here!)
+│   ├── INDEX.md ⭐ (Navigation hub)
+│   ├── GETTING_STARTED.md ⭐ (5-minute quick start)
+│   ├── PROJECT_OVERVIEW.md (Visual overview)
+│   ├── QUICK_START.md (Command reference)
+│   │
+│   ├── ARCHITECTURE.md (Deep dive)
+│   ├── SCSS_SYSTEM.md (SCSS & CSS variables)
+│   ├── EXTENDING.md (Add components/themes)
+│   ├── SUMMARY.md (Project summary)
+│   ├── README.md (Full documentation)
+│   └── VERIFICATION.md (Verification checklist)
+│
+├── ⚙️ ROOT CONFIGURATION
+│   ├── package.json (Dependencies & scripts)
+│   ├── angular.json (3 projects config)
+│   ├── tsconfig.json (TypeScript config)
+│   ├── .gitignore (Git ignore rules)
+│   └── .editorconfig (Editor config)
+│
+└── 📦 PROJECTS
+    │
+    ├── 🧬 lib-common/ (Shared Components Library)
+    │   ├── ng-package.json (Library build config)
+    │   ├── package.json (Library metadata)
+    │   ├── tsconfig.lib.json (Dev config)
+    │   ├── tsconfig.lib.prod.json (Prod config)
+    │   └── src/
+    │       ├── public-api.ts (Exports: ButtonComponent)
+    │       └── lib/
+    │           ├── button/ (Reusable component)
+    │           │   ├── button.component.ts
+    │           │   │   └── Standalone component
+    │           │   │   └── Uses CSS variables for colors
+    │           │   └── button.component.scss
+    │           │       └── background: var(--lib-button-bg-color)
+    │           │
+    │           └── themes/ (Theme definitions)
+    │               ├── _pay.scss (Green theme)
+    │               │   └── --lib-button-bg-color: #4CAF50
+    │               │   └── --lib-button-text-color: #ffffff
+    │               │
+    │               └── _order.scss (Red theme)
+    │                   └── --lib-button-bg-color: #f44336
+    │                   └── --lib-button-text-color: #ffffff
+    │
+    ├── 🟢 app-pay/ (Payment Application - Green Button)
+    │   ├── tsconfig.app.json
+    │   └── src/
+    │       ├── main.ts (Bootstrap file)
+    │       ├── index.html (App shell)
+    │       ├── assets/ (Static files)
+    │       ├── styles.scss
+    │       │   └── @import '../../lib-common/src/lib/themes/pay'
+    │       │       └── Imports green theme
+    │       │
+    │       └── app/
+    │           └── app.component.ts
+    │               ├── import { ButtonComponent } from '@lib-common'
+    │               ├── @Component({ imports: [ButtonComponent] })
+    │               └── template: <lib-button>Pay Button</lib-button>
+    │                   └── Result: Green button ✅
+    │
+    └── 🔴 app-order/ (Order Application - Red Button)
+        ├── tsconfig.app.json
+        └── src/
+            ├── main.ts (Bootstrap file)
+            ├── index.html (App shell)
+            ├── assets/ (Static files)
+            ├── styles.scss
+            │   └── @import '../../lib-common/src/lib/themes/order'
+            │       └── Imports red theme
+            │
+            └── app/
+                └── app.component.ts
+                    ├── import { ButtonComponent } from '@lib-common'
+                    ├── @Component({ imports: [ButtonComponent] })
+                    └── template: <lib-button>Order Button</lib-button>
+                        └── Result: Red button ✅
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              HOW IT WORKS
+═══════════════════════════════════════════════════════════════════════════════
+
+FLOW FOR APP-PAY (Green Button):
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│  1. app-pay starts                                              │
+│     ↓                                                            │
+│  2. src/styles.scss loaded                                      │
+│     ↓                                                            │
+│  3. @import '../../lib-common/src/lib/themes/pay' executed      │
+│     ↓                                                            │
+│  4. _pay.scss loads and sets:                                   │
+│     --lib-button-bg-color: #4CAF50 (green)                      │
+│     ↓                                                            │
+│  5. app.component.ts renders:                                   │
+│     <lib-button>Pay Button</lib-button>                         │
+│     ↓                                                            │
+│  6. ButtonComponent's button.component.scss applies:            │
+│     background-color: var(--lib-button-bg-color)                │
+│     ↓                                                            │
+│  7. Browser evaluates:                                          │
+│     var(--lib-button-bg-color) = #4CAF50                        │
+│     ↓                                                            │
+│  8. Result: GREEN BUTTON appears! 🟢                            │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+FLOW FOR APP-ORDER (Red Button):
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│  Same flow but:                                                 │
+│  3. @import '../../lib-common/src/lib/themes/order'             │
+│  4. Sets --lib-button-bg-color: #f44336 (red)                   │
+│  8. Result: RED BUTTON appears! 🔴                              │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            COMMANDS REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+SETUP:
+  npm install                 Install all dependencies
+
+
+DEVELOPMENT:
+  npm run start:pay           Run app-pay (green) on localhost:4200
+  npm run start:order         Run app-order (red) on localhost:4201
+  npm run start               Alias for start:pay
+
+
+BUILD:
+  npm run build               Build both applications
+  npm run build:pay           Build app-pay → dist/app-pay/
+  npm run build:order         Build app-order → dist/app-order/
+
+
+UTILITY:
+  npm run ng -- version       Show Angular version
+  npm run ng -- serve app-pay Build and serve app-pay
+  npm run ng -- build app-pay Build app-pay for production
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                         QUICK VERIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ STRUCTURE CHECK
+   $ ls -la projects/lib-common/src/lib/
+   ✓ button/ exists
+   ✓ themes/ exists
+
+   $ ls -la projects/lib-common/src/lib/themes/
+   ✓ _pay.scss exists
+   ✓ _order.scss exists
+
+
+✅ RUNNING CHECK
+   $ npm run start:pay
+   # Opens http://localhost:4200
+   # Should show: GREEN button with text "Pay Button"
+
+   $ npm run start:order
+   # Opens http://localhost:4201
+   # Should show: RED button with text "Order Button"
+
+
+✅ CODE CHECK
+   $ npm run ng -- build app-pay
+   # Should compile without errors
+   # dist/app-pay/ created successfully
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                           FILE RELATIONSHIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+Dependency Graph:
+━━━━━━━━━━━━━━━━━━
+
+   app-pay
+      ↓
+   imports ButtonComponent
+      ↓
+   from @lib-common (projects/lib-common/src/public-api.ts)
+      ↓
+   ButtonComponent uses button.component.scss
+      ↓
+   button.component.scss uses CSS variables
+      ↓
+   app-pay/src/styles.scss imports @import '../../lib-common/src/lib/themes/pay'
+      ↓
+   _pay.scss defines the CSS variables
+      ↓
+   ✅ Green button rendered!
+
+
+Theme Import Chain:
+━━━━━━━━━━━━━━━━━
+
+   app-pay/src/styles.scss
+      ↓
+   @import '../../...' → projects/lib-common/src/lib/themes/pay
+      ↓
+   _pay.scss (sets --lib-button-bg-color: #4CAF50)
+      ↓
+   GlobalStyles available to all components
+      ↓
+   ButtonComponent uses: var(--lib-button-bg-color)
+      ↓
+   Browser resolves to #4CAF50
+      ↓
+   Green button ✅
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            KEY DIRECTORIES
+═══════════════════════════════════════════════════════════════════════════════
+
+Source Code Location:          Development:
+📦 projects/                   💻 npm run start:pay → localhost:4200
+└─ lib-common/                 💻 npm run start:order → localhost:4201
+   └─ src/
+      ├─ lib/button/           Build Output:
+      │  └─ *.component.ts      📦 dist/
+      │  └─ *.component.scss    ├─ app-pay/
+      └─ lib/themes/           └─ app-order/
+         ├─ _pay.scss
+         └─ _order.scss
+
+Configuration:                 Documentation:
+⚙️ angular.json               📚 docs in root:
+⚙️ tsconfig.json              ├─ README.md
+⚙️ package.json               ├─ ARCHITECTURE.md
+                              ├─ EXTENDING.md
+                              └─ ...more
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                           NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 IMMEDIATE (2 minutes):
+   1. npm install
+   2. npm run start:pay
+   3. Open http://localhost:4200
+   4. See the green button! ✅
+
+📖 LEARN (15 minutes):
+   1. Read ARCHITECTURE.md
+   2. Read SCSS_SYSTEM.md
+   3. Understand the design
+
+🔧 EXTEND (30 minutes):
+   1. Read EXTENDING.md
+   2. Add a new component
+   3. Add a new theme
+   4. Create a new app
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                    ✨ YOU'RE ALL SET! ✨
+
+              Start with: npm run start:pay
+
+═══════════════════════════════════════════════════════════════════════════════
