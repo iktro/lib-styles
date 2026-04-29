@@ -1,5 +1,23 @@
-// Order Theme - Red Button
-:root {
-  --lib-button-bg-color: #f44336;
+// Order Theme - Multi-language
+// Red button for FR, Orange button for EN
+
+// French (FR)
+:root[lang="fr"][data-app="order"] {
+  --lib-button-bg-color: #f44336;      // Red
   --lib-button-text-color: #ffffff;
+  --lib-button-hover-bg-color: #da190b; // Darker red
+}
+
+// English (EN)
+:root[lang="en"][data-app="order"] {
+  --lib-button-bg-color: #FF9800;      // Orange
+  --lib-button-text-color: #ffffff;
+  --lib-button-hover-bg-color: #e68900; // Darker orange
+}
+
+// Default (fallback to FR)
+:root[data-app="order"] {
+  --lib-button-bg-color: #f44336;      // Red
+  --lib-button-text-color: #ffffff;
+  --lib-button-hover-bg-color: #da190b;
 }

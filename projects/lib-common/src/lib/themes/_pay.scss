@@ -1,5 +1,23 @@
-// Pay Theme - Green Button
-:root {
-  --lib-button-bg-color: #4CAF50;
+// Pay Theme - Multi-language
+// Green button for FR, Blue button for EN
+
+// French (FR)
+:root[lang="fr"][data-app="pay"] {
+  --lib-button-bg-color: #4CAF50;      // Green
   --lib-button-text-color: #ffffff;
+  --lib-button-hover-bg-color: #45a049; // Darker green
+}
+
+// English (EN)
+:root[lang="en"][data-app="pay"] {
+  --lib-button-bg-color: #2196F3;      // Blue
+  --lib-button-text-color: #ffffff;
+  --lib-button-hover-bg-color: #0b7dda; // Darker blue
+}
+
+// Default (fallback to FR)
+:root[data-app="pay"] {
+  --lib-button-bg-color: #4CAF50;      // Green
+  --lib-button-text-color: #ffffff;
+  --lib-button-hover-bg-color: #45a049;
 }

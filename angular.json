@@ -7,6 +7,7 @@
       "projectType": "library",
       "sourceRoot": "projects/lib-common/src",
       "prefix": "lib",
+      "root": "projects/lib-common",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:ng-packagr",
@@ -73,7 +74,6 @@
               "outputHashing": "all"
             },
             "development": {
-              "buildOptimization": false,
               "optimization": false,
               "vendorChunk": true,
               "extractLicenses": false,
@@ -145,7 +145,6 @@
               "outputHashing": "all"
             },
             "development": {
-              "buildOptimization": false,
               "optimization": false,
               "vendorChunk": true,
               "extractLicenses": false,
